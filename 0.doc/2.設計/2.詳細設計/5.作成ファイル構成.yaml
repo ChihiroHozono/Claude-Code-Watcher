@@ -1,0 +1,627 @@
+# Claude Code Watcher - 作成ファイル構成
+# 更新日: 2026-02-03
+#
+# 技術スタック: Swift, SwiftUI, AppKit
+# ターゲット: macOS 13.0+
+
+# =============================================================================
+# プロジェクトルート
+# =============================================================================
+
+ClaudeCodeWatcher:
+  id: ROOT-001
+  desc: Xcodeプロジェクトのルートディレクトリ
+
+  children:
+    # =========================================================================
+    # Xcode プロジェクト設定
+    # =========================================================================
+    ClaudeCodeWatcher.xcodeproj:
+      id: PROJ-001
+      desc: Xcodeプロジェクトファイル
+
+    Package.swift:
+      id: PROJ-002
+      desc: Swift Package Manager依存関係定義ファイル（MASShortcut等）
+
+    # =========================================================================
+    # アプリケーションソース
+    # =========================================================================
+    ClaudeCodeWatcher:
+      id: SRC-001
+      desc: メインアプリケーションソースディレクトリ
+
+      children:
+        # -----------------------------------------------------------------------
+        # アプリケーションエントリポイント
+        # -----------------------------------------------------------------------
+        ClaudeCodeWatcherApp.swift:
+          id: APP-001
+          related_fn: FN-036
+          desc: |
+            アプリケーションのエントリポイント。
+            @main属性を持つApp構造体を定義し、MenuBarExtraを使用してメニューバー常駐アプリを構成する。
+
+        AppDelegate.swift:
+          id: APP-002
+          related_fn: FN-036, FN-037, FN-038
+          desc: |
+            NSApplicationDelegateの実装。
+            NSStatusItemの初期化、NSPopoverの管理、アプリケーションライフサイクル制御を行う。
+
+        # -----------------------------------------------------------------------
+        # Models（データモデル）
+        # -----------------------------------------------------------------------
+        Models:
+          id: MDL-001
+          desc: データモデルを格納するディレクトリ
+
+          children:
+            Session.swift:
+              id: MDL-002
+              related_fn: FN-001, FN-002, FN-008
+              desc: |
+                Claude Codeセッションを表すモデル。
+                プロセスID、作業ディレクトリ、状態、起動時刻、出力などを保持する。
+                Identifiable, ObservableObjectプロトコルに準拠。
+
+            SessionState.swift:
+              id: MDL-003
+              related_fn: FN-008, FN-011, FN-012
+              desc: |
+                セッションの状態を表すenum。
+                running, waiting, idle, terminatedの4状態を定義。
+                各状態の表示色とアイコンを提供。
+
+            ProcessInfo.swift:
+              id: MDL-004
+              related_fn: FN-001, FN-002, FN-003
+              desc: |
+                プロセス情報を表す構造体。
+                PID、プロセス名、親PID、起動時刻、CPU/メモリ使用率を保持。
+
+            TerminalApp.swift:
+              id: MDL-005
+              related_fn: FN-027, FN-029, FN-031, FN-033, FN-034
+              desc: |
+                対応ターミナルアプリケーションを表すenum。
+                terminal, warp, cursor, iterm2の4種類を定義。
+                各アプリのBundle Identifier、起動コマンド、AppleScript対応を提供。
+
+            UserSettings.swift:
+              id: MDL-006
+              related_fn: FN-072, FN-074, FN-080
+              desc: |
+                ユーザー設定を表す構造体。
+                更新間隔、自動起動、デフォルトターミナル、通知設定などを保持。
+                @AppStorageと連携してUserDefaultsに永続化。
+
+            SessionMemo.swift:
+              id: MDL-007
+              related_fn: FN-076, FN-077, FN-078
+              desc: |
+                セッションに付加するメモ/ラベルを表す構造体。
+                パスをキーとしてメモテキストとラベル種別を保持。
+
+            EmbeddedTerminalSession.swift:
+              id: MDL-008
+              related_fn: FN-081, FN-082
+              desc: |
+                埋め込みターミナルセッションを表すモデル。
+                セッションID、タイトル、作業ディレクトリ、Claude Code起動オプションを保持。
+                Identifiable, ObservableObjectプロトコルに準拠。
+
+        # -----------------------------------------------------------------------
+        # Views（UI コンポーネント）
+        # -----------------------------------------------------------------------
+        Views:
+          id: VW-001
+          desc: SwiftUI Viewコンポーネントを格納するディレクトリ
+
+          children:
+            # メインビュー
+            MainPopoverView.swift:
+              id: VW-002
+              related_scr: SCR-002
+              related_fn: FN-038, FN-039
+              desc: |
+                メインポップオーバーのルートView。
+                ヘッダー、フィルター、セッションリスト、フッターを組み合わせる。
+
+            HeaderView.swift:
+              id: VW-003
+              related_scr: SCR-003
+              related_fn: FN-071
+              desc: |
+                ポップオーバーヘッダーView。
+                アプリタイトル、更新ボタン、設定ボタンを配置。
+
+            FilterTabView.swift:
+              id: VW-004
+              related_scr: SCR-004
+              related_fn: FN-069, FN-070
+              desc: |
+                フィルタータブView。
+                All/Active/Waiting/Idleの4つのセグメントを提供。
+
+            SessionListView.swift:
+              id: VW-005
+              related_scr: SCR-005
+              related_fn: FN-040
+              desc: |
+                セッション一覧を表示するListView。
+                スクロール可能でピン留めセッションを上部に固定表示。
+
+            FooterView.swift:
+              id: VW-006
+              related_scr: SCR-006
+              desc: |
+                ポップオーバーフッターView。
+                セッション総数と最終更新時刻を表示。
+
+            # セッションカード
+            SessionCardView.swift:
+              id: VW-007
+              related_scr: SCR-007
+              related_fn: FN-041, FN-026
+              desc: |
+                個々のセッションを表示するカードView。
+                状態インジケーター、プロジェクト名、パス、経過時間、出力を表示。
+
+            SessionCardPinnedView.swift:
+              id: VW-008
+              related_scr: SCR-008
+              related_fn: FN-048, FN-050
+              desc: |
+                ピン留めセッション用のカードView。
+                ピンアイコンを追加表示。
+
+            SessionCardMemoView.swift:
+              id: VW-009
+              related_scr: SCR-009
+              related_fn: FN-076
+              desc: |
+                メモ付きセッション用のカードView。
+                メモテキストを追加表示。
+
+            SessionCardResourceView.swift:
+              id: VW-010
+              related_scr: SCR-010
+              related_fn: FN-019, FN-020, FN-021
+              desc: |
+                リソース使用率表示付きカードView。
+                CPU/メモリ使用率をプログレスバーで表示。
+
+            # コンテキストメニュー
+            SessionContextMenu.swift:
+              id: VW-011
+              related_scr: SCR-011
+              related_fn: FN-044, FN-045, FN-046, FN-047
+              desc: |
+                セッションカードの右クリックメニュー。
+                ターミナルで開く、Finderで開く、パスコピー、ピン留めを提供。
+
+            # 設定画面
+            SettingsView.swift:
+              id: VW-012
+              related_scr: SCR-012
+              related_fn: FN-071
+              desc: |
+                設定画面のルートView。
+                TabViewで一般/通知/ショートカットタブを切り替え。
+
+            GeneralSettingsView.swift:
+              id: VW-013
+              related_scr: SCR-013
+              related_fn: FN-072, FN-074, FN-079, FN-080
+              desc: |
+                一般設定タブView。
+                更新間隔、自動起動、デフォルトターミナル、出力行数を設定。
+
+            NotificationSettingsView.swift:
+              id: VW-014
+              related_scr: SCR-014
+              related_fn: FN-058, FN-060
+              desc: |
+                通知設定タブView。
+                各種通知のON/OFFとサウンド設定を提供。
+
+            ShortcutSettingsView.swift:
+              id: VW-015
+              related_scr: SCR-015
+              related_fn: FN-061, FN-063
+              desc: |
+                ショートカット設定タブView。
+                グローバルホットキーの設定を提供。
+
+            # 共通コンポーネント
+            Components:
+              id: VW-100
+              desc: 再利用可能なUIコンポーネント
+
+              children:
+                StatusIndicatorView.swift:
+                  id: VW-101
+                  related_fn: FN-011, FN-042, FN-043
+                  desc: |
+                    セッション状態を示すインジケーターView。
+                    緑/黄/グレーの丸アイコンを表示。Waiting時は点滅。
+
+                ElapsedTimeView.swift:
+                  id: VW-102
+                  related_fn: FN-023, FN-024, FN-025
+                  desc: |
+                    経過時間を表示するView。
+                    HH:MM:SS形式でリアルタイム更新。
+
+                ResourceBarView.swift:
+                  id: VW-103
+                  related_fn: FN-021
+                  desc: |
+                    CPU/メモリ使用率を表示するプログレスバーView。
+
+                ShortcutRecorderView.swift:
+                  id: VW-104
+                  related_fn: FN-063
+                  desc: |
+                    キーボードショートカットを記録するView。
+                    MASShortcutViewをラップ。
+
+                SystemResourceView.swift:
+                  id: VW-105
+                  related_scr: SCR-020
+                  related_fn: FN-091, FN-092, FN-093
+                  desc: |
+                    Mac全体のCPU/メモリ使用率を表示するView。
+                    ProgressViewでバー表示、使用率に応じたカラーリング。
+
+                QuickInputView.swift:
+                  id: VW-106
+                  related_scr: SCR-025
+                  related_fn: FN-099, FN-100
+                  desc: |
+                    Yes/Noボタンで入力待ちに素早く応答するView。
+                    カスタムテキスト入力フィールドも提供。
+
+            # ターミナル関連ビュー
+            Terminal:
+              id: VW-200
+              desc: ターミナル機能関連のViewコンポーネント
+
+              children:
+                TerminalContentView.swift:
+                  id: VW-201
+                  related_scr: SCR-021
+                  related_fn: FN-081
+                  desc: |
+                    ターミナルタブのメインコンテンツView。
+                    ターミナルセッションタブバー、SwiftTermWrapper、
+                    クイック入力UIを統合。
+
+                TerminalSessionTabBar.swift:
+                  id: VW-202
+                  related_scr: SCR-022
+                  related_fn: FN-083, FN-084, FN-085
+                  desc: |
+                    複数ターミナルセッションを切り替えるタブバーView。
+                    アクティブセッション表示、新規作成/終了ボタンを配置。
+
+                SwiftTermWrapperView.swift:
+                  id: VW-203
+                  related_scr: SCR-023
+                  related_fn: FN-081, FN-086
+                  desc: |
+                    SwiftTermライブラリのTerminalViewをSwiftUIでラップ。
+                    NSViewRepresentable使用、pty接続、コマンド送信を提供。
+
+                NewTerminalDialogView.swift:
+                  id: VW-204
+                  related_scr: SCR-024
+                  related_fn: FN-082, FN-087, FN-088
+                  desc: |
+                    新規ターミナルセッション作成ダイアログ。
+                    作業ディレクトリ選択、セッション名入力、
+                    Claude Code自動起動オプションを提供。
+
+        # -----------------------------------------------------------------------
+        # ViewModels（ビューモデル）
+        # -----------------------------------------------------------------------
+        ViewModels:
+          id: VM-001
+          desc: MVVM パターンのViewModelを格納するディレクトリ
+
+          children:
+            SessionListViewModel.swift:
+              id: VM-002
+              related_fn: FN-006, FN-007, FN-009
+              desc: |
+                セッションリストを管理するViewModel。
+                プロセス監視、フィルタリング、ソート、ピン留めを統合管理。
+                @MainActorでUIスレッド安全を保証。
+
+            SettingsViewModel.swift:
+              id: VM-003
+              related_fn: FN-073, FN-075
+              desc: |
+                設定画面を管理するViewModel。
+                UserSettingsの読み書きとLogin Items登録を制御。
+
+            TerminalSessionManager.swift:
+              id: VM-004
+              related_fn: FN-082, FN-083, FN-084, FN-085
+              desc: |
+                複数のターミナルセッションを管理するViewModel。
+                最大5セッションの作成・削除・切り替え機能。
+                SwiftTermインスタンスのライフサイクル管理。
+
+        # -----------------------------------------------------------------------
+        # Services（サービス層）
+        # -----------------------------------------------------------------------
+        Services:
+          id: SVC-001
+          desc: ビジネスロジックを格納するディレクトリ
+
+          children:
+            ProcessMonitorService.swift:
+              id: SVC-002
+              related_fn: FN-001, FN-002, FN-003, FN-004, FN-005, FN-006, FN-007
+              desc: |
+                Claude Codeプロセスの監視サービス。
+                定期ポーリングでプロセスを検出し、状態変化を通知する。
+                ps/sysctl/lsofコマンドを使用。
+
+            StateDetectorService.swift:
+              id: SVC-003
+              related_fn: FN-008, FN-009, FN-010
+              desc: |
+                プロセス状態の判定サービス。
+                CPU使用率とI/O状態からRunning/Waiting/Idleを判定。
+
+            TerminalIntegrationService.swift:
+              id: SVC-004
+              related_fn: FN-026, FN-027, FN-028, FN-029, FN-030, FN-031, FN-032, FN-033, FN-034, FN-035
+              desc: |
+                ターミナルアプリとの連携サービス。
+                各ターミナルアプリの起動、ウィンドウフォーカス、AppleScript実行を提供。
+
+            NotificationService.swift:
+              id: SVC-005
+              related_fn: FN-051, FN-052, FN-053, FN-054, FN-055, FN-056, FN-057, FN-058
+              desc: |
+                macOS通知の管理サービス。
+                UNUserNotificationCenterを使用して各種通知を送信。
+                通知クリック時のアクションハンドリングも担当。
+
+            ShortcutService.swift:
+              id: SVC-006
+              related_fn: FN-061, FN-062, FN-064, FN-065
+              desc: |
+                グローバルショートカットの管理サービス。
+                MASShortcutを使用してシステム全体のホットキーを登録。
+
+            OutputParserService.swift:
+              id: SVC-007
+              related_fn: FN-016, FN-017, FN-056
+              desc: |
+                ターミナル出力の解析サービス。
+                出力テキストからエラーパターンを検出し、表示用に整形。
+
+            StorageService.swift:
+              id: SVC-008
+              related_fn: FN-049, FN-068, FN-073, FN-077
+              desc: |
+                データ永続化サービス。
+                UserDefaultsを使用してピン留め、メモ、設定を保存・読み込み。
+
+            ClaudeSessionDataService.swift:
+              id: SVC-009
+              related_fn: FN-094, FN-095, FN-096, FN-097, FN-098
+              desc: |
+                Claude Codeセッションデータ取得サービス。
+                ~/.claude/projects/からJSONLファイルを読み取り、
+                サマリー、最初のプロンプト、会話履歴を解析。
+
+        # -----------------------------------------------------------------------
+        # Utilities（ユーティリティ）
+        # -----------------------------------------------------------------------
+        Utilities:
+          id: UTL-001
+          desc: ヘルパー関数とユーティリティを格納するディレクトリ
+
+          children:
+            ProcessCommand.swift:
+              id: UTL-002
+              related_fn: FN-001, FN-013, FN-019, FN-020
+              desc: |
+                シェルコマンド実行ユーティリティ。
+                ps, lsof, sysctlコマンドのラッパー関数を提供。
+
+            AppleScriptBridge.swift:
+              id: UTL-003
+              related_fn: FN-030, FN-035
+              desc: |
+                AppleScript実行ブリッジ。
+                NSAppleScriptを使用してターミナルウィンドウを制御。
+
+            PathFormatter.swift:
+              id: UTL-004
+              related_fn: FN-014, FN-015
+              desc: |
+                パス文字列のフォーマットユーティリティ。
+                ホームディレクトリ置換、パス短縮、プロジェクト名抽出を提供。
+
+            TimeFormatter.swift:
+              id: UTL-005
+              related_fn: FN-024
+              desc: |
+                時間のフォーマットユーティリティ。
+                経過時間をHH:MM:SS形式に変換。
+
+            Constants.swift:
+              id: UTL-006
+              desc: |
+                アプリ全体で使用する定数を定義。
+                色コード、デフォルト値、UserDefaultsキーなど。
+
+        # -----------------------------------------------------------------------
+        # Extensions（拡張）
+        # -----------------------------------------------------------------------
+        Extensions:
+          id: EXT-001
+          desc: Swift標準型の拡張を格納するディレクトリ
+
+          children:
+            Color+Theme.swift:
+              id: EXT-002
+              related_fn: FN-042
+              desc: |
+                SwiftUI Colorの拡張。
+                セッション状態に対応するテーマカラーを定義。
+
+            Notification+App.swift:
+              id: EXT-003
+              related_fn: FN-009
+              desc: |
+                Notification.Nameの拡張。
+                アプリ内で使用するカスタム通知名を定義。
+
+            Bundle+Info.swift:
+              id: EXT-004
+              desc: |
+                Bundleの拡張。
+                アプリ名、バージョン情報へのアクセサを提供。
+
+        # -----------------------------------------------------------------------
+        # Resources（リソース）
+        # -----------------------------------------------------------------------
+        Resources:
+          id: RES-001
+          desc: 画像、アセット、ローカライズファイルを格納するディレクトリ
+
+          children:
+            Assets.xcassets:
+              id: RES-002
+              desc: |
+                画像アセットカタログ。
+                アプリアイコン、メニューバーアイコン、状態アイコンを含む。
+
+              children:
+                AppIcon.appiconset:
+                  id: RES-003
+                  desc: アプリケーションアイコン（16〜1024px）
+
+                MenuBarIcon.imageset:
+                  id: RES-004
+                  related_scr: SCR-001
+                  desc: メニューバー用アイコン（Template Image）
+
+                StatusIcons.imageset:
+                  id: RES-005
+                  related_fn: FN-011
+                  desc: 状態インジケーター用アイコン
+
+            Localizable.strings:
+              id: RES-006
+              desc: ローカライズ文字列（日本語/英語）
+
+            Info.plist:
+              id: RES-007
+              desc: |
+                アプリケーション設定plist。
+                LSUIElement(メニューバーアプリ)、NSAppleEventsUsageDescription等を設定。
+
+        # -----------------------------------------------------------------------
+        # Preview Content（プレビュー用）
+        # -----------------------------------------------------------------------
+        Preview Content:
+          id: PRV-001
+          desc: Xcodeプレビュー用のモックデータを格納
+
+          children:
+            Preview Assets.xcassets:
+              id: PRV-002
+              desc: プレビュー用アセット
+
+            MockData.swift:
+              id: PRV-003
+              desc: |
+                プレビュー用のモックセッションデータ。
+                各種状態のサンプルセッションを提供。
+
+    # =========================================================================
+    # テスト
+    # =========================================================================
+    ClaudeCodeWatcherTests:
+      id: TST-001
+      desc: ユニットテストを格納するディレクトリ
+
+      children:
+        Services:
+          id: TST-010
+          desc: サービス層のテスト
+
+          children:
+            ProcessMonitorServiceTests.swift:
+              id: TST-011
+              desc: ProcessMonitorServiceのユニットテスト
+
+            StateDetectorServiceTests.swift:
+              id: TST-012
+              desc: StateDetectorServiceのユニットテスト
+
+            NotificationServiceTests.swift:
+              id: TST-013
+              desc: NotificationServiceのユニットテスト
+
+        Utilities:
+          id: TST-020
+          desc: ユーティリティのテスト
+
+          children:
+            PathFormatterTests.swift:
+              id: TST-021
+              desc: PathFormatterのユニットテスト
+
+            TimeFormatterTests.swift:
+              id: TST-022
+              desc: TimeFormatterのユニットテスト
+
+        ViewModels:
+          id: TST-030
+          desc: ViewModelのテスト
+
+          children:
+            SessionListViewModelTests.swift:
+              id: TST-031
+              desc: SessionListViewModelのユニットテスト
+
+    ClaudeCodeWatcherUITests:
+      id: TST-100
+      desc: UIテストを格納するディレクトリ
+
+      children:
+        MainPopoverUITests.swift:
+          id: TST-101
+          desc: メインポップオーバーのUIテスト
+
+        SettingsUITests.swift:
+          id: TST-102
+          desc: 設定画面のUIテスト
+
+# =============================================================================
+# ファイル数サマリー
+# =============================================================================
+#
+# カテゴリ別ファイル数:
+# - アプリエントリポイント: 2
+# - Models: 7 (+1: EmbeddedTerminalSession)
+# - Views: 22 (Components含む, +6: Terminal関連Views, SystemResourceView, QuickInputView)
+# - ViewModels: 3 (+1: TerminalSessionManager)
+# - Services: 8 (+1: ClaudeSessionDataService)
+# - Utilities: 5
+# - Extensions: 3
+# - Resources: 5
+# - Tests: 8
+#
+# 合計: 約63ファイル (+9ファイル)
+# =============================================================================

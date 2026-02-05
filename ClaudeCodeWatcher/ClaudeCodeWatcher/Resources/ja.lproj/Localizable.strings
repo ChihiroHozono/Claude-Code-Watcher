@@ -1,0 +1,87 @@
+/*
+  Localizable.strings (Japanese)
+  Claude Code Watcher
+*/
+
+// MARK: - App
+"app.name" = "Claude Code Watcher";
+
+// MARK: - Session States
+"state.running" = "実行中";
+"state.waiting" = "入力待ち";
+"state.idle" = "完了";
+"state.terminated" = "終了";
+
+// MARK: - Filter Tabs
+"filter.all" = "すべて";
+"filter.active" = "実行中";
+"filter.waiting" = "入力待ち";
+"filter.idle" = "完了";
+
+// MARK: - Session Card
+"session.noSessions" = "セッションが見つかりません";
+"session.completed" = "完了";
+"session.checkResult" = "結果を確認";
+"session.confirmed" = "確認済み";
+"session.runningStatus" = "実行中...";
+"session.waitingStatus" = "入力待ち";
+"session.idleStatus" = "完了";
+
+// MARK: - Context Menu
+"menu.openTerminal" = "ターミナルで開く";
+"menu.openFinder" = "Finderで開く";
+"menu.copyPath" = "パスをコピー";
+"menu.pin" = "ピン留め";
+"menu.unpin" = "ピン留め解除";
+"menu.editMemo" = "メモを編集";
+
+// MARK: - Settings
+"settings.title" = "設定";
+"settings.general" = "一般";
+"settings.notifications" = "通知";
+"settings.shortcuts" = "ショートカット";
+
+// MARK: - General Settings
+"settings.refreshInterval" = "更新間隔";
+"settings.refreshInterval.seconds" = "%d秒";
+"settings.launchAtLogin" = "ログイン時に起動";
+"settings.defaultTerminal" = "デフォルトターミナル";
+"settings.outputLines" = "出力表示行数";
+"settings.outputLines.lines" = "%d行";
+
+// MARK: - Notification Settings
+"settings.enableNotifications" = "通知を有効にする";
+"settings.waitingNotification" = "入力待ち時に通知";
+"settings.completedNotification" = "完了時に通知";
+"settings.errorNotification" = "エラー時に通知";
+"settings.soundEnabled" = "サウンドを再生";
+
+// MARK: - Shortcut Settings
+"settings.popoverShortcut" = "ウィンドウの表示/非表示";
+
+// MARK: - Footer
+"footer.sessions" = "%dセッション";
+"footer.updated" = "更新: %@";
+
+// MARK: - Errors
+"error.processDetection" = "プロセスの検出に失敗しました";
+"error.terminalActivation" = "ターミナルのアクティブ化に失敗しました";
+"error.appleScript" = "AppleScriptの実行に失敗しました";
+
+// MARK: - Notifications
+"notification.waiting.title" = "入力待ち";
+"notification.waiting.body" = "%@が入力を待っています";
+"notification.completed.title" = "タスク完了";
+"notification.completed.body" = "%@が完了しました";
+"notification.error.title" = "エラー発生";
+"notification.error.body" = "%@でエラーが発生しました";
+
+// MARK: - Terminal Apps
+"terminal.terminal" = "Terminal.app";
+"terminal.warp" = "Warp";
+"terminal.cursor" = "Cursor";
+"terminal.iterm2" = "iTerm2";
+
+// MARK: - Resource Bars
+"resource.cpu" = "CPU";
+"resource.memory" = "メモリ";

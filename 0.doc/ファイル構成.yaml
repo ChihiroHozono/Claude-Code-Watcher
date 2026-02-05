@@ -1,0 +1,209 @@
+# Claude Code Watcher - ファイル構成
+# 更新日: 2026-02-05
+
+project:
+  name: Claude Code Watcher
+  description: 複数のClaude Codeセッションの状態を一覧で確認できるmacOSデスクトップアプリケーション
+
+structure:
+  # Claude Code設定（~/.claude）
+  ~/.claude:
+    description: Claude Codeグローバル設定ディレクトリ
+    children:
+      settings.json:
+        description: グローバル設定（hooks含む - Stopイベントでnotify-watcher.swiftを実行）
+        status: updated
+      hooks:
+        description: Claude Code hooksスクリプト
+        children:
+          notify-watcher.swift:
+            description: セッション完了通知スクリプト（DistributedNotificationでアプリに通知）
+            status: created
+
+  # プロジェクトローカルのClaude Code設定
+  .claude:
+    description: Claude Code設定ディレクトリ
+    children:
+      settings.json:
+        description: Hook設定（PostToolUseフックでコードレビュー・ドキュメント自動更新）
+        status: created
+      settings.local.json:
+        description: ローカル権限設定
+        status: created
+      commands:
+        description: カスタムコマンド（要件定義・設計・実装支援）
+        status: created
+      skills:
+        description: スキル定義
+        children:
+          update-docs.md:
+            description: 実装後のドキュメント手動更新スキル（Hookで自動実行）
+            status: created
+          code-review.md:
+            description: コードレビュースキル（Hookで自動実行、非同期）
+            status: created
+          auto-fix.md:
+            description: コード品質の問題を自動検出・修正するスキル（Hookで自動実行、非同期）
+            status: created
+
+  # ドキュメント
+  0.doc:
+    description: プロジェクトドキュメント
+    children:
+      ファイル構成.yaml:
+        description: 本ファイル - プロジェクトのファイル構成を管理
+      1.要件定義:
+        description: 要件定義関連ドキュメント
+        children:
+          1.要件定義書.md:
+            description: 要件定義書（MARP形式）
+            status: created
+      2.設計:
+        description: 設計関連ドキュメント
+        children:
+          1.基本設計:
+            description: 基本設計ドキュメント
+            children:
+              1.機能一覧.md:
+                description: 機能一覧（MARP形式）- 80機能を定義
+                status: created
+              2.画面一覧.md:
+                description: 画面一覧（MARP形式）- 18画面を定義
+                status: created
+              3.画面遷移図.md:
+                description: 画面遷移図（Mermaid形式）- 全体・ポップオーバー・設定・通知の遷移を定義
+                status: created
+              4.モックアップ.pen:
+                description: モックアップ（Pencil形式）- 18画面 + アプリアイコンのUIデザイン
+                status: created
+              5.システムアーキテクチャ図.md:
+                description: システムアーキテクチャ図（Mermaid形式）- 9つの図で構成
+                status: created
+              6.Hook動作フロー図.drawio:
+                description: コードレビュー・ドキュメント更新Hookのフロー図（draw.io形式）
+                status: created
+          2.詳細設計:
+            description: 詳細設計ドキュメント
+            children:
+              5.作成ファイル構成.yaml:
+                description: 作成ファイル構成 - Swiftプロジェクトの約54ファイルを定義
+                status: created
+      3.実装:
+        description: 実装関連ドキュメント
+        children:
+          1.タスク管理表.md:
+            description: タスク管理表 - 80タスク（12セクション）を定義、TDD開発手法
+            status: created
+
+  # ソースコード
+  ClaudeCodeWatcher:
+    description: Xcodeプロジェクトルート
+    children:
+      ClaudeCodeWatcher:
+        description: メインアプリケーションソース
+        children:
+          Models:
+            description: データモデル
+            children:
+              ProcessInfo.swift: プロセス情報構造体
+              Session.swift: セッションモデル（windowIdプロパティで同一ディレクトリの複数セッションを区別）
+              SessionMemo.swift: メモ/ラベル構造体
+              SessionState.swift: セッション状態enum
+              TerminalApp.swift: ターミナルアプリenum
+              UserSettings.swift: ユーザー設定
+              EmbeddedTerminalSession.swift: 埋め込みターミナルセッションモデル（SwiftTerm使用、状態: starting/running/waiting/completed/terminated）
+          Views:
+            description: SwiftUI Views
+            children:
+              ContentView.swift: メインウィンドウView（スプリットビュー: 左セッションリスト、右ターミナル、+ボタンで新規セッション）
+              MainPopoverView.swift: メインポップオーバーView
+              SessionListView.swift: セッションリストView
+              SessionCardView.swift: セッションカードView
+              EmbeddedSessionCardView.swift: 埋め込みターミナルセッション用カードView
+              NewSessionSheet.swift: 新規セッション作成モーダルシート（ディレクトリ選択・最近使ったフォルダ表示）
+              HeaderView.swift: ヘッダーView
+              FooterView.swift: フッターView
+              FilterTabView.swift: フィルタータブView
+              SessionContextMenu.swift: コンテキストメニュー
+              Terminal:
+                description: ターミナル機能関連Views
+                children:
+                  DroppableTerminalView.swift: ドラッグ&ドロップ対応ターミナルビュー（画像ファイル・スクリーンショットのドロップでパス入力、ターミナル出力監視コールバック）
+                  TerminalContentView.swift: ターミナルタブのルートView
+                  TerminalSessionTabBar.swift: 複数セッション切り替えタブ
+                  SwiftTermWrapperView.swift: SwiftTermのSwiftUIラッパー（NSViewRepresentable）
+                  NewTerminalDialogView.swift: 新規ターミナル起動ダイアログ
+                  SelectedSessionTerminalView.swift: 選択セッション用ターミナルView（スプリットビュー右パネル）
+                  TerminalContainerViewController.swift: ターミナルビュー一元管理Controller（セッション切り替え時の状態保持）
+                  TerminalContainerView.swift: TerminalContainerViewControllerのSwiftUIラッパー（NSViewControllerRepresentable）
+              Components:
+                StatusIndicatorView.swift: 状態インジケーター
+                ElapsedTimeView.swift: 経過時間表示
+                ResourceBarView.swift: リソースバー
+                QuickInputView.swift: クイック入力UI（入力待ちセッション用Yes/No/カスタム入力）
+              Settings:
+                SettingsView.swift: 設定画面
+                GeneralSettingsView.swift: 一般設定
+                NotificationSettingsView.swift: 通知設定
+                ShortcutSettingsView.swift: ショートカット設定
+          ViewModels:
+            description: ViewModels
+            children:
+              SessionListViewModel.swift: セッションリスト管理
+              SettingsViewModel.swift: 設定管理
+              TerminalSessionManager.swift: 埋め込みターミナルセッション管理（DistributedNotificationCenter経由でhooksからの完了通知を受信、ターミナル出力監視で状態自動検出）
+          Services:
+            description: サービス層
+            children:
+              ProcessMonitorService.swift: プロセス監視
+              StateDetectorService.swift: 状態判定
+              TerminalIntegrationService.swift: ターミナル連携・ウィンドウID管理・テキスト送信
+              NotificationService.swift: 通知管理
+              OutputParserService.swift: 出力解析
+              StorageService.swift: 永続化
+              ClaudeSessionDataService.swift: Claude Codeセッションデータ管理（JSONLファイル読み取り）
+              RecentDirectoriesService.swift: 最近使用したディレクトリの管理（UserDefaults保存）
+          Utilities:
+            description: ユーティリティ
+            children:
+              ProcessCommand.swift: シェルコマンド実行
+              AppleScriptBridge.swift: AppleScript実行・CGWindowIDベースのウィンドウ特定・Keystroke送信
+              PathFormatter.swift: パスフォーマット
+              TimeFormatter.swift: 時間フォーマット
+              Constants.swift: 定数定義
+          Extensions:
+            description: Swift拡張
+            children:
+              Color+Theme.swift: Color拡張
+              Notification+App.swift: Notification拡張
+              Bundle+Info.swift: Bundle拡張
+              ScaledFont.swift: フォントスケール環境値とViewModifier（アプリ全体の文字サイズ拡大縮小機能）
+          Resources:
+            description: リソースファイル
+            children:
+              en.lproj:
+                Localizable.strings: 英語ローカライズ
+              ja.lproj:
+                Localizable.strings: 日本語ローカライズ
+          App:
+            description: アプリケーションエントリ
+            children:
+              ClaudeCodeWatcherApp.swift: アプリエントリポイント
+              AppDelegate.swift: AppDelegate
+      ClaudeCodeWatcherTests:
+        description: ユニットテスト
+        children:
+          Models:
+            ProcessInfoTests.swift: ProcessInfoテスト
+            SessionTests.swift: Sessionテスト
+            SessionStateTests.swift: SessionStateテスト
+            TerminalAppTests.swift: TerminalAppテスト
+          Services:
+            StateDetectorServiceTests.swift: StateDetectorServiceテスト
+          Utilities:
+            PathFormatterTests.swift: PathFormatterテスト
+            TimeFormatterTests.swift: TimeFormatterテスト
+      ClaudeCodeWatcherUITests:
+        description: UIテスト
+        children:
+          ClaudeCodeWatcherUITests.swift: メインUIテスト

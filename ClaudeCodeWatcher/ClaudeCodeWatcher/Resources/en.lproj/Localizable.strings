@@ -1,0 +1,87 @@
+/*
+  Localizable.strings (English)
+  Claude Code Watcher
+*/
+
+// MARK: - App
+"app.name" = "Claude Code Watcher";
+
+// MARK: - Session States
+"state.running" = "Running";
+"state.waiting" = "Waiting";
+"state.idle" = "Idle";
+"state.terminated" = "Terminated";
+
+// MARK: - Filter Tabs
+"filter.all" = "All";
+"filter.active" = "Active";
+"filter.waiting" = "Waiting";
+"filter.idle" = "Idle";
+
+// MARK: - Session Card
+"session.noSessions" = "No sessions found";
+"session.completed" = "Completed";
+"session.checkResult" = "Check Result";
+"session.confirmed" = "Confirmed";
+"session.runningStatus" = "Running...";
+"session.waitingStatus" = "Waiting for input";
+"session.idleStatus" = "Completed";
+
+// MARK: - Context Menu
+"menu.openTerminal" = "Open in Terminal";
+"menu.openFinder" = "Open in Finder";
+"menu.copyPath" = "Copy Path";
+"menu.pin" = "Pin";
+"menu.unpin" = "Unpin";
+"menu.editMemo" = "Edit Memo";
+
+// MARK: - Settings
+"settings.title" = "Settings";
+"settings.general" = "General";
+"settings.notifications" = "Notifications";
+"settings.shortcuts" = "Shortcuts";
+
+// MARK: - General Settings
+"settings.refreshInterval" = "Refresh Interval";
+"settings.refreshInterval.seconds" = "%d seconds";
+"settings.launchAtLogin" = "Launch at Login";
+"settings.defaultTerminal" = "Default Terminal";
+"settings.outputLines" = "Output Lines";
+"settings.outputLines.lines" = "%d lines";
+
+// MARK: - Notification Settings
+"settings.enableNotifications" = "Enable Notifications";
+"settings.waitingNotification" = "Notify on Waiting";
+"settings.completedNotification" = "Notify on Completed";
+"settings.errorNotification" = "Notify on Error";
+"settings.soundEnabled" = "Play Sound";
+
+// MARK: - Shortcut Settings
+"settings.popoverShortcut" = "Show/Hide Window";
+
+// MARK: - Footer
+"footer.sessions" = "%d sessions";
+"footer.updated" = "Updated: %@";
+
+// MARK: - Errors
+"error.processDetection" = "Failed to detect processes";
+"error.terminalActivation" = "Failed to activate terminal";
+"error.appleScript" = "AppleScript execution failed";
+
+// MARK: - Notifications
+"notification.waiting.title" = "Waiting for Input";
+"notification.waiting.body" = "%@ is waiting for your input";
+"notification.completed.title" = "Task Completed";
+"notification.completed.body" = "%@ has finished";
+"notification.error.title" = "Error Occurred";
+"notification.error.body" = "%@ encountered an error";
+
+// MARK: - Terminal Apps
+"terminal.terminal" = "Terminal.app";
+"terminal.warp" = "Warp";
+"terminal.cursor" = "Cursor";
+"terminal.iterm2" = "iTerm2";
+
+// MARK: - Resource Bars
+"resource.cpu" = "CPU";
+"resource.memory" = "MEM";

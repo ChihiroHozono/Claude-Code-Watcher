@@ -1,0 +1,23 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "agent",
+            "prompt": "編集されたファイル: $TOOL_INPUT\n\n【処理手順】\n1. まず .claude/skills/code-review.md を読み込み、コードレビューを実行\n2. 問題が見つかった場合は .claude/skills/auto-fix.md を読み込み、自動修正を実行\n\n【スキップ条件】\n編集ファイルが 0.doc/ または .claude/ 配下の場合は「ℹ️ レビュー/修正スキップ：設定/ドキュメントファイルのため」と報告して終了してください。",
+            "timeout": 180,
+            "async": true
+          },
+          {
+            "type": "agent",
+            "prompt": "編集されたファイル: $TOOL_INPUT\n\n.claude/skills/update-docs.md を読み込み、その指示に従ってドキュメント更新を実行してください。\n\n判定の最初のステップとして、編集ファイルが 0.doc/ または .claude/ 配下の場合は何もせず「ℹ️ ドキュメント更新不要：設定/ドキュメントファイルのため」と報告して終了してください。",
+            "timeout": 180,
+            "async": true
+          }
+        ]
+      }
+    ]
+  }
+}

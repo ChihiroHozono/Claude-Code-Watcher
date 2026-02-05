@@ -1,0 +1,18 @@
+# Xcode
+ClaudeCodeWatcher/build/
+*.xcuserdata
+*.xcworkspace/xcuserdata/
+DerivedData/
+*.profraw
+
+# macOS
+.DS_Store
+*.swp
+*~
+
+# Local settings
+.claude/settings.local.json
+.cursor/
+
+# SPM
+.build/
